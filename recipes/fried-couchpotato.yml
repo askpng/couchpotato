@@ -123,6 +123,15 @@ modules:
       - cp /tmp/just/completions/just.fish /usr/share/fish/vendor_completions.d/just.fish
       - rm /tmp/just-x86_64-unknown-linux-musl.tar.gz
       - rm -r /tmp/just/
+      # Yazi
+      - 'VER=$(basename $(curl -Ls -o /dev/null -w %{url_effective} https://github.com/sxyazi/yazi/releases/latest)) && curl -fLs --create-dirs https://github.com/sxyazi/yazi/releases/download/${VER}/yazi-x86_64-unknown-linux-musl.zip -o /tmp/yazi-x86_64-unknown-linux-musl.zip'
+      - unzip /tmp/yazi-x86_64-unknown-linux-musl.zip -d /tmp
+      - cp /tmp/yazi-x86_64-unknown-linux-musl/ya /usr/bin/ && chmod 0755 /usr/bin/ya
+      - cp /tmp/yazi-x86_64-unknown-linux-musl/yazi /usr/bin/ && chmod 0755 /usr/bin/yazi
+      - cp /tmp/yazi-x86_64-unknown-linux-musl/completions/ya.bash /usr/share/bash-completion/completions/ya
+      - cp /tmp/yazi-x86_64-unknown-linux-musl/completions/yazi.bash /usr/share/bash-completion/completions/yazi
+      - cp /tmp/yazi-x86_64-unknown-linux-musl/completions/*.fish /usr/share/fish/vendor_completions.d
+      - rm -r /tmp/yazi-x86_64-unknown-linux-musl.zip /tmp/yazi-x86_64-unknown-linux-musl      
       - dnf clean all      
 
   - type: files
