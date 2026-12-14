@@ -33,6 +33,9 @@ modules:
       install-weak-deps: false
       allow-erasing: true
       packages:
+        # GNOME
+        - gdm
+        - gnome-session
         # Graphics
         - ffmpeg
         - gstreamer1-plugin-dav1d
@@ -151,11 +154,12 @@ modules:
       # disabled:
         # - getty@$tty1.service # TODO, or README
       enabled:
+        - gdm.service
         # Automatically logs in to the default user account
         # - autologin@$(whoami).service # TODO, or README
-        - cockpit.socket
+        # - cockpit.socket
         - rechunker-group-fix.service        
-        - seatd.service
+        # - seatd.service
         - tailscaled.service
 
   - type: signing
