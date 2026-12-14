@@ -36,6 +36,9 @@ modules:
         # GNOME
         - gdm
         - gnome-session
+        - NetworkManager-wifi
+        - usbmuxd
+        - iwd
         # Graphics
         - ffmpeg
         - gstreamer1-plugin-dav1d
