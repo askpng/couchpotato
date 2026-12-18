@@ -71,6 +71,7 @@ modules:
         - grim
         - lm_sensors
         - lsb_release
+        - micro
         - pciutils
         - podlet
         - powertop
